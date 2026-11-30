@@ -10,16 +10,16 @@ class Scalar(Protocol):
 @dataclass(frozen=True)
 class Vector2D[TScalar: Scalar]:
 
-    v1: TScalar
-    v2: TScalar
+    x: TScalar
+    y: TScalar
 
     def __add__(self, other: Self) -> Self:
         if not isinstance(other, self.__class__):
             raise NotImplemented
-        return self.__class__(self.v1 + other.v1, self.v2 + other.v2)
+        return self.__class__(self.x + other.x, self.y + other.y)
     
     def increment(self, v: TScalar) -> Self:
-        return self.__class__(self.v1 + v, self.v2 + v)
+        return self.__class__(self.x + v, self.y + v)
 
 
 def splat[TScalar: Scalar](v: TScalar) -> Vector2D[TScalar]:
