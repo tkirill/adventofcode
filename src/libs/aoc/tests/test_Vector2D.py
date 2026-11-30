@@ -1,31 +1,32 @@
 import unittest
 
-from aoc.vector2d import IntVector2D
+from aoc import vector2d
+from aoc.vector2d import Vector2D
 
 
-class TestIntVector2D(unittest.TestCase):
+class TestVector2D(unittest.TestCase):
 
     def test_ctor(self):
-        sut = IntVector2D(1, 2)
+        sut = Vector2D(1, 2)
         self.assertEqual(sut.v1, 1)
         self.assertEqual(sut.v2, 2)
     
     def test_zero(self):
-        sut = IntVector2D.zero()
+        sut = vector2d.zero()
         self.assertEqual(sut.v1, 0)
         self.assertEqual(sut.v2, 0)
     
-    def test_same(self):
-        sut = IntVector2D.same(1)
+    def test_splat(self):
+        sut = vector2d.splat(1)
         self.assertEqual(sut.v1, 1)
         self.assertEqual(sut.v2, 1)
     
     def test_add_other_type(self):
-        sut = IntVector2D.zero()
-        self.assertRaises(TypeError, lambda: sut + 'hello')
+        sut = vector2d.zero()
+        self.assertRaises(TypeError, lambda: sut + 'hello') # type: ignore
     
     def test_add_scalar(self):
-        sut = IntVector2D.zero()
+        sut = vector2d.zero()
         actual = sut.increment(1)
         self.assertEqual(actual.v1, 1)
         self.assertEqual(actual.v2, 1)
