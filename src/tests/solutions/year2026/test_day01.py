@@ -1,13 +1,20 @@
 import unittest
 
-from solutions.year2026.day01 import star1
+from aoc.runner import read_input
+from solutions.year2026.day01_Dusty_Shed import star1, star2
 
 
 class TestYear2026Day01(unittest.TestCase):
 
     def test_star1(self):
-        actual = star1('')
-        self.assertEqual(actual, 'hello, world')
+        input_ = read_input(2026, 1)
+        actual = star1(input_)
+        self.assertEqual(actual, '60660620')
+
+    def test_star2(self):
+        input_ = read_input(2026, 1)
+        actual = star2(input_)
+        self.assertEqual(actual, '506810304')
 
 
 if __name__ == '__main__':
