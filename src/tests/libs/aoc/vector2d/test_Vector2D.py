@@ -20,6 +20,22 @@ class TestVector2D(unittest.TestCase):
         actual = sut.increment(1)
         self.assertEqual(actual.x, 1)
         self.assertEqual(actual.y, 1)
+    
+    def test_add(self):
+        actual = Vector2D(1, 2) + Vector2D(3, 4)
+        self.assertEqual(actual.x, 4)
+        self.assertEqual(actual.y, 6)
+    
+    def test_sub_scalar(self):
+        sut = vector2d.zero()
+        actual = sut.decrement(1)
+        self.assertEqual(actual.x, -1)
+        self.assertEqual(actual.y, -1)
+    
+    def test_sub(self):
+        actual = Vector2D(1, 2) - Vector2D(4, 3)
+        self.assertEqual(actual.x, -3)
+        self.assertEqual(actual.y, -1)
 
 
 if __name__ == '__main__':

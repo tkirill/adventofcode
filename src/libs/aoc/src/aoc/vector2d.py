@@ -5,6 +5,7 @@ from typing import Protocol, Self
 
 class Scalar(Protocol):
     def __add__(self, other: Self, /) -> Self: ...
+    def __sub__(self, other: Self, /) -> Self: ...
 
 
 @dataclass(frozen=True)
@@ -17,9 +18,17 @@ class Vector2D[TScalar: Scalar]:
         if not isinstance(other, self.__class__):
             raise NotImplemented
         return self.__class__(self.x + other.x, self.y + other.y)
+
+    def __sub__(self, other: Self) -> Self:
+        if not isinstance(other, self.__class__):
+            raise NotImplemented
+        return self.__class__(self.x - other.x, self.y - other.y)
     
     def increment(self, v: TScalar) -> Self:
         return self.__class__(self.x + v, self.y + v)
+    
+    def decrement(self, v: TScalar) -> Self:
+        return self.__class__(self.x - v, self.y - v)
 
 
 def splat[TScalar: Scalar](v: TScalar) -> Vector2D[TScalar]:
