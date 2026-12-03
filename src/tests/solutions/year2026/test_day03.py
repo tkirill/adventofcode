@@ -1,0 +1,21 @@
+import unittest
+
+from aoc.runner import read_input
+from solutions.year2026.day03_Foggy_Forest import star1, star2
+
+
+class TestYear2026Day03(unittest.TestCase):
+
+    def test_star1(self):
+        input_ = read_input(2026, 3)
+        actual = star1(input_)
+        self.assertEqual(actual, '357')
+
+    def test_star2(self):
+        input_ = read_input(2026, 3)
+        actual = star2(input_)
+        self.assertEqual(actual, '1588')
+
+
+if __name__ == '__main__':
+    unittest.main()
