@@ -1,18 +1,18 @@
 from collections import Counter
+from itertools import pairwise
 
 from aoc.runner import run_day
+from aoc.modulo import circular_distance
+
+
+PATTERN = 'roygbv'
 
 
 def star1(input_: str) -> str:
-    program = input_.strip()
-    order = 'roygbvroygbv'
-    cur = 0
-    result = 0
-    for nxt_color in program:
-        nxt_pos = order.find(nxt_color, cur+1)
-        result += nxt_pos-cur
-        cur = order.find(nxt_color)
+    program = [0] + [PATTERN.find(x) for x in input_.strip()]
+    result = sum(circular_distance(cur, nxt, len(PATTERN)) for cur, nxt in pairwise(program))
     return str(result)
+
 
 def star2(input_: str) -> str:
     program = input_.strip()
