@@ -1,9 +1,9 @@
-from collections.abc import Callable
-from collections import deque
+from collections.abc import Callable, Iterable
 import functools
 from itertools import product
 
 from aoc.runner import run_day
+from aoc.algorithms import bfs
 
 
 def button_append(digit: int, value: int) -> int:
@@ -54,27 +54,26 @@ def press_buttons(buttons: list[Callable[[int], int]]) -> int:
     return cur
 
 
+def get_next_buttons(buttons: list[Callable[[int], int]], value: int) -> Iterable[int]:
+    for b in buttons:
+        new = b(value)
+        if new <= 9999:
+            yield new
+
+
 def star1(input_: str) -> str:
     buttons = [parse_button(s) for s in input_.split()]
     unique_results:set[int] = set()
     for combination_length in range(1, 4):
-        unique_results.update(press_buttons(list(c)) for c in product(buttons, repeat=combination_length))
+        combinations = product(buttons, repeat=combination_length)
+        unique_results.update(press_buttons(list(c)) for c in combinations)
     return str(sum(unique_results))
 
 
 def star2(input_: str) -> str:
     buttons = [parse_button(s) for s in input_.split()]
-    unique_results:set[int] = {0}
-    q = deque([0])
-    while q:
-        cur = q.popleft()
-        for b in buttons:
-            new = b(cur)
-            if new > 9999 or new in unique_results:
-                continue
-            unique_results.add(new)
-            q.append(new)
-    return str(sum(unique_results))
+    result = sum(x for _, x in bfs(0, lambda x: get_next_buttons(buttons, x)))
+    return str(result)
 
 
 if __name__ == '__main__':
