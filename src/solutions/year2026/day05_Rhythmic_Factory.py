@@ -3,7 +3,7 @@ import functools
 from itertools import product
 
 from aoc.runner import run_day
-from aoc.algorithms import bfs
+from aoc import bfs
 
 
 def button_append(digit: int, value: int) -> int:
@@ -72,7 +72,7 @@ def star1(input_: str) -> str:
 
 def star2(input_: str) -> str:
     buttons = [parse_button(s) for s in input_.split()]
-    result = sum(x for _, x in bfs(0, lambda x: get_next_buttons(buttons, x)))
+    result = sum(x for _, x in bfs.walk(0, lambda x: get_next_buttons(buttons, x)))
     return str(result)
 
 
