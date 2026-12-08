@@ -5,12 +5,14 @@ from itertools import permutations
 from aoc import bfs
 from aoc.runner import run_day
 from aoc.extra_itertools import last
+from aoc.vector2d import Vector2D
+from aoc import vector2d
 
 
 EXPECTED = {
-    1: (47, 30),
-    2: (29, 59),
-    3: (56, 35)
+    1: vector2d.row_col(47, 30),
+    2: vector2d.row_col(29, 59),
+    3: vector2d.row_col(56, 35)
 }
 
 
@@ -29,31 +31,30 @@ def parse_system(input_: str) -> dict[int, set[int]]:
     return result
 
 
-def calculate_coordinates(system: dict[int, set[int]], top_left: int, top_right: int) -> dict[int, tuple[int, int]]:
-    result:dict[int, tuple[int, int]] = {}
+def calculate_coordinates(system: dict[int, set[int]], top_left: int, top_right: int) -> dict[int, Vector2D[int]]:
+    result:dict[int, Vector2D[int]] = {}
     top_border = bfs.find_path(top_left, top_right, lambda x: system[x])
     if top_border is None:
         raise Exception(f"Can not build the border from {top_left} to {top_right}")
     for col, item in enumerate(top_border):
-        result[item] = (0, col)
+        result[item] = vector2d.row_col(0, col)
     for state in bfs.walk_state(top_border, lambda x: system[x.cur]):
         if state.prev is None:
             continue
         prev_pos = result[state.prev]
-        result[state.cur] = (prev_pos[0]+1, prev_pos[1])
+        result[state.cur] = prev_pos + vector2d.row_col(1, 0)
     return result
 
 
-def try_calculate_offset(coordinates: dict[int, tuple[int, int]], expected: dict[int, tuple[int, int]]) -> tuple[int, int] | None:
-    dx, dy = None, None
+def try_calculate_offset(coordinates: dict[int, Vector2D[int]], expected: dict[int, Vector2D[int]]) -> Vector2D[int] | None:
+    offset = None
     for x, e in expected.items():
         actual = coordinates[x]
-        if dx is None:
-            dx = actual[0] - e[0]
-            dy = actual[1] - e[1]
-        elif dx != actual[0] - e[0] or dy != actual[1] - e[1]:
+        if offset is None:
+            offset = actual - e
+        elif actual - e != offset:
             return None
-    return dx, dy # type: ignore
+    return offset
 
 
 def star1(input_: str) -> str:
@@ -71,8 +72,8 @@ def star2(input_: str) -> str:
         offset = try_calculate_offset(coordinates, EXPECTED)
         if offset is None:
             continue
-        actual_2026 = coordinates[2026]
-        return f"{actual_2026[0]-offset[0]},{actual_2026[1]-offset[1]}"
+        actual_2026 = coordinates[2026] - offset
+        return f"{actual_2026.y},{actual_2026.x}"
     raise Exception('Solution not found')
 
 

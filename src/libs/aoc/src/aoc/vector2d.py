@@ -33,9 +33,15 @@ class Vector2D[TScalar: Scalar]:
 
 def splat[TScalar: Scalar](v: TScalar) -> Vector2D[TScalar]:
     return Vector2D(v, v)
-    
+
+
 def default[TScalar: Scalar](factory: Callable[[], TScalar]) -> Vector2D[TScalar]:
     return Vector2D(factory(), factory())
 
+
 def zero() -> Vector2D[int]:
     return Vector2D(0, 0)
+
+
+def row_col[TScalar: Scalar](row: TScalar, col: TScalar) -> Vector2D[TScalar]:
+    return Vector2D(col, row)
