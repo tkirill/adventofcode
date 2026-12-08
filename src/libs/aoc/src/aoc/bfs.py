@@ -1,10 +1,9 @@
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator, Hashable
 from collections import deque
 from dataclasses import dataclass
-from typing import Hashable
 
 
-def walk[Node: Hashable](start: Node | list[Node], get_next: Callable[[Node], Iterable[Node]]) -> Iterable[tuple[int, Node]]:
+def walk[Node: Hashable](start: Node | list[Node], get_next: Callable[[Node], Iterable[Node]]) -> Iterator[tuple[int, Node]]:
     for state in walk_state(start, lambda x: get_next(x.cur)):
         yield state.distance, state.cur
 
@@ -29,7 +28,7 @@ class BfsState[Node: Hashable]:
         return self.visited[self.cur]
 
     def get_path(self) -> list[Node]:
-        result:list[Node] = [self.cur]
+        result: list[Node] = [self.cur]
         while True:
             prev = self.visited.get(result[-1])
             if prev is None:
@@ -39,18 +38,19 @@ class BfsState[Node: Hashable]:
         return result
 
 
-def walk_state[Node: Hashable](start: Node | list[Node], get_next: Callable[[BfsState[Node]], Iterable[Node]]) -> Iterable[BfsState[Node]]:
+def walk_state[Node: Hashable](start: Node | list[Node], get_next: Callable[[BfsState[Node]], Iterable[Node]]) -> Iterator[BfsState[Node]]:
     initial = start if isinstance(start, list) else [start]
-    parents:dict[Node, Node | None] = {s: None for s in initial}
+    parents: dict[Node, Node | None] = {s: None for s in initial}
     q = deque(parents.keys())
     distance = 0
     while q:
-        cur = q.popleft()
-        cur_state = BfsState(distance, cur, parents)
-        yield cur_state
-        for nxt in get_next(cur_state):
-            if nxt in parents:
-                continue
-            parents[nxt] = cur
-            q.append(nxt)
+        for _ in range(len(q)):
+            cur = q.popleft()
+            cur_state = BfsState(distance, cur, parents)
+            yield cur_state
+            for nxt in get_next(cur_state):
+                if nxt in parents:
+                    continue
+                parents[nxt] = cur
+                q.append(nxt)
         distance += 1
