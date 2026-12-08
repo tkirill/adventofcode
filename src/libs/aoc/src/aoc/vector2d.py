@@ -16,12 +16,12 @@ class Vector2D[TScalar: Scalar]:
 
     def __add__(self, other: Self) -> Self:
         if not isinstance(other, self.__class__):
-            raise NotImplemented
+            return NotImplemented
         return self.__class__(self.x + other.x, self.y + other.y)
 
     def __sub__(self, other: Self) -> Self:
         if not isinstance(other, self.__class__):
-            raise NotImplemented
+            return NotImplemented
         return self.__class__(self.x - other.x, self.y - other.y)
     
     def increment(self, v: TScalar) -> Self:
