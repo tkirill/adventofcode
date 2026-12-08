@@ -4,6 +4,7 @@ from itertools import permutations
 
 from aoc import bfs
 from aoc.runner import run_day
+from aoc.extra_itertools import last
 
 
 def parse_edges(s: str) -> Iterable[tuple[int, int]]:
@@ -24,9 +25,7 @@ def parse_system(input_: str) -> dict[int, set[int]]:
 def star1(input_: str) -> str:
     system = parse_system(input_)
     corners = [x for x, ns in system.items() if len(ns) == 2]
-    result = None
-    for _, x in bfs.walk(corners, lambda x: system[x]):
-        result = x
+    result = last(x for _, x in bfs.walk(corners, lambda x: system[x]))
     return str(result)
 
 
