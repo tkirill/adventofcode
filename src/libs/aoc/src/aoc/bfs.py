@@ -1,15 +1,15 @@
 from collections.abc import Callable, Iterable
 from collections import deque
 from dataclasses import dataclass
-from typing import cast
+from typing import Hashable
 
 
-def walk[Node](start: Node | list[Node], get_next: Callable[[Node], Iterable[Node]]) -> Iterable[tuple[int, Node]]:
+def walk[Node: Hashable](start: Node | list[Node], get_next: Callable[[Node], Iterable[Node]]) -> Iterable[tuple[int, Node]]:
     for state in walk_state(start, lambda x: get_next(x.cur)):
         yield state.distance, state.cur
 
 
-def find_path[Node](start: Node, dest: Node, get_next: Callable[[Node], Iterable[Node]]) -> list[Node] | None:
+def find_path[Node: Hashable](start: Node, dest: Node, get_next: Callable[[Node], Iterable[Node]]) -> list[Node] | None:
     for state in walk_state([start], lambda x: get_next(x.cur)):
         if state.cur != dest:
             continue
@@ -18,7 +18,7 @@ def find_path[Node](start: Node, dest: Node, get_next: Callable[[Node], Iterable
 
 
 @dataclass(frozen=True)
-class BfsState[Node]:
+class BfsState[Node: Hashable]:
 
     distance: int
     cur: Node
@@ -39,8 +39,8 @@ class BfsState[Node]:
         return result
 
 
-def walk_state[Node](start: Node | list[Node], get_next: Callable[[BfsState[Node]], Iterable[Node]]) -> Iterable[BfsState[Node]]:
-    initial = cast(list[Node], start) if isinstance(start, list) else [start]
+def walk_state[Node: Hashable](start: Node | list[Node], get_next: Callable[[BfsState[Node]], Iterable[Node]]) -> Iterable[BfsState[Node]]:
+    initial = start if isinstance(start, list) else [start]
     parents:dict[Node, Node | None] = {s: None for s in initial}
     q = deque(parents.keys())
     distance = 0
