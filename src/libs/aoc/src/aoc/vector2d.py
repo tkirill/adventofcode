@@ -24,19 +24,19 @@ class Vector2D:
     
     def decrement(self, v: int) -> Vector2D:
         return self.__class__(self.x - v, self.y - v)
+    
+    @classmethod
+    def splat(cls, v: int) -> Vector2D:
+        return Vector2D(v, v)
 
+    @classmethod
+    def default(cls, factory: Callable[[], int]) -> Vector2D:
+        return Vector2D(factory(), factory())
 
-def splat(v: int) -> Vector2D:
-    return Vector2D(v, v)
+    @classmethod
+    def zero(cls) -> Vector2D:
+        return Vector2D(0, 0)
 
-
-def default(factory: Callable[[], int]) -> Vector2D:
-    return Vector2D(factory(), factory())
-
-
-def zero() -> Vector2D:
-    return Vector2D(0, 0)
-
-
-def row_col(row: int, col: int) -> Vector2D:
-    return Vector2D(col, row)
+    @classmethod
+    def row_col(cls, row: int, col: int) -> Vector2D:
+        return Vector2D(col, row)

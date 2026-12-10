@@ -6,13 +6,12 @@ from aoc import bfs
 from aoc.runner import run_day
 from aoc.extra_itertools import last
 from aoc.vector2d import Vector2D
-from aoc import vector2d
 
 
 EXPECTED = {
-    1: vector2d.row_col(47, 30),
-    2: vector2d.row_col(29, 59),
-    3: vector2d.row_col(56, 35)
+    1: Vector2D.row_col(47, 30),
+    2: Vector2D.row_col(29, 59),
+    3: Vector2D.row_col(56, 35)
 }
 
 
@@ -31,22 +30,22 @@ def parse_system(input_: str) -> dict[int, set[int]]:
     return result
 
 
-def calculate_coordinates(system: dict[int, set[int]], top_left: int, top_right: int) -> dict[int, Vector2D[int]]:
-    result:dict[int, Vector2D[int]] = {}
+def calculate_coordinates(system: dict[int, set[int]], top_left: int, top_right: int) -> dict[int, Vector2D]:
+    result:dict[int, Vector2D] = {}
     top_border = bfs.find_path(top_left, top_right, lambda x: system[x])
     if top_border is None:
         raise Exception(f"Can not build the border from {top_left} to {top_right}")
     for col, item in enumerate(top_border):
-        result[item] = vector2d.row_col(0, col)
+        result[item] = Vector2D.row_col(0, col)
     for state in bfs.walk_state(top_border, lambda x: system[x.cur]):
         if state.prev is None:
             continue
         prev_pos = result[state.prev]
-        result[state.cur] = prev_pos + vector2d.row_col(1, 0)
+        result[state.cur] = prev_pos + Vector2D.row_col(1, 0)
     return result
 
 
-def try_calculate_offset(coordinates: dict[int, Vector2D[int]], expected: dict[int, Vector2D[int]]) -> Vector2D[int] | None:
+def try_calculate_offset(coordinates: dict[int, Vector2D], expected: dict[int, Vector2D]) -> Vector2D | None:
     offset = None
     for x, e in expected.items():
         actual = coordinates[x]

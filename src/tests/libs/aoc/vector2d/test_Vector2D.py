@@ -1,6 +1,5 @@
 import unittest
 
-from aoc import vector2d
 from aoc.vector2d import Vector2D
 
 
@@ -12,11 +11,11 @@ class TestVector2D(unittest.TestCase):
         self.assertEqual(sut.y, 2)
     
     def test_add_other_type(self):
-        sut = vector2d.zero()
+        sut = Vector2D.zero()
         self.assertRaises(TypeError, lambda: sut + 'hello') # type: ignore
     
     def test_add_scalar(self):
-        sut = vector2d.zero()
+        sut = Vector2D.zero()
         actual = sut.increment(1)
         self.assertEqual(actual.x, 1)
         self.assertEqual(actual.y, 1)
@@ -27,7 +26,7 @@ class TestVector2D(unittest.TestCase):
         self.assertEqual(actual.y, 6)
     
     def test_sub_scalar(self):
-        sut = vector2d.zero()
+        sut = Vector2D.zero()
         actual = sut.decrement(1)
         self.assertEqual(actual.x, -1)
         self.assertEqual(actual.y, -1)
