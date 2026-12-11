@@ -8,8 +8,8 @@ def walk[Node: Hashable](start: Node | list[Node], get_next: Callable[[Node], It
         yield state.distance, state.cur
 
 
-def find_path[Node: Hashable](start: Node, dest: Node, get_next: Callable[[Node], Iterable[Node]]) -> list[Node] | None:
-    for state in walk_state([start], lambda x: get_next(x.cur)):
+def find_path[Node: Hashable](start: Node | list[Node], dest: Node, get_next: Callable[[Node], Iterable[Node]]) -> list[Node] | None:
+    for state in walk_state(start, lambda x: get_next(x.cur)):
         if state.cur != dest:
             continue
         return state.get_path()
